@@ -6,5 +6,4 @@ results/smoke*/
 
 .venv/
 
-.env
-.env.*
+config.bat
