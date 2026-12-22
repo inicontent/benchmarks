@@ -5,14 +5,14 @@
   "inputBytes": 1361173,
   "expectedHash": "e9c40dd35497c7d98d04cf2211ea18bf190cdf9f9b9ffcb2f0ec444aa96099f5",
   "timings": {
-    "insertMs": 6.871000000000038,
-    "maintenanceMs": 3.849917000000005,
-    "readAllMs": 1.9263750000000073,
-    "warmReadAllMs": 0.947708999999918,
-    "projectionMs": 0.39629100000001927,
-    "point20Ms": 2.261792000000014,
-    "update5Ms": 0.8411250000000337,
-    "delete5Ms": 0.5865000000000009
+    "insertMs": 6.560583000000008,
+    "maintenanceMs": 3.629083000000037,
+    "readAllMs": 1.7678339999999935,
+    "warmReadAllMs": 0.8888749999999845,
+    "projectionMs": 0.5370829999999387,
+    "point20Ms": 2.2600419999999986,
+    "update5Ms": 0.8332920000000286,
+    "delete5Ms": 0.5389999999999873
   },
   "serverVersion": "PostgreSQL 18.4 on x86_64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
   "empty": {
@@ -40,5 +40,5 @@
     "files": 979
   },
   "verified": true,
-  "maxRssBytes": 90095616
+  "maxRssBytes": 90030080
 }

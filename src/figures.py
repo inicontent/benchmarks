@@ -25,8 +25,6 @@ COMPARATOR = "#948B80"
 LABELS = {
     "inibase": "iniBase (plain)",
     "inibase-gzip": "iniBase (gzip)",
-    "inibase-log": "iniBase (plain + legacy log)",
-    "inibase-gzip-log": "iniBase (gzip + legacy log)",
     "inibase-gzip-patched": "iniBase gzip + patch*",
     "sqlite": "SQLite",
     "duckdb": "DuckDB",

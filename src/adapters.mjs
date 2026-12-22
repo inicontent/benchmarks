@@ -5,8 +5,6 @@ import { fields } from "./data.mjs";
 export const engines = [
 	"inibase",
 	"inibase-gzip",
-	"inibase-log",
-	"inibase-gzip-log",
 	"sqlite",
 	"duckdb",
 	"pglite",
@@ -27,7 +25,7 @@ const values = (rows) =>
 		)
 		.join(",");
 export async function openAdapter(engine, root) {
-	if (engine.startsWith("inibase")) {
+	if (engine === "inibase" || engine === "inibase-gzip") {
 		process.env.INIBASE_SECRET ??= randomBytes(32).toString("hex");
 		const Inibase = (await import("inibase")).default;
 		const { version } = JSON.parse(
@@ -43,10 +41,9 @@ export async function openAdapter(engine, root) {
 					required: true,
 				})),
 				{
-					compression: engine.includes("gzip"),
+					compression: engine === "inibase-gzip",
 					cache: false,
 					decodeID: true,
-					...(engine.endsWith("-log") ? { log: true } : {}),
 				},
 			);
 		return {

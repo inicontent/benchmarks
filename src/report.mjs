@@ -13,8 +13,6 @@ const mib = (v) => (v / 1048576).toFixed(3);
 const engineNames = {
 	inibase: "iniBase (plain)",
 	"inibase-gzip": "iniBase (gzip)",
-	"inibase-log": "iniBase (plain + legacy log)",
-	"inibase-gzip-log": "iniBase (gzip + legacy log)",
 };
 const archive = metadata.archivedComparators;
 const lines = [
@@ -111,10 +109,8 @@ lines.push(
 		? "Historical iniBase 3.6.0 run with a separately labeled unreleased append patch. See [patch details](../../patches/README.md). Phase metadata is retained where applicable."
 		: `iniBase version: ${metadata.dependencies.inibase}. Published package, without runtime patches.`,
 	"",
-	...(metadata.engines.includes("inibase-gzip-log") ? [
-		"The `inibase-log` and `inibase-gzip-log` configurations use the format-2 log through `log: true`. Plain and gzip configurations use the published package defaults. The main storage snapshot precedes updates. The five-write phases capture any maintenance triggered during those operations.",
-		"",
-	] : []),
+	"The main storage snapshot precedes the update and delete phases, which include any maintenance triggered by those operations.",
+	"",
 	"The complete samples, configuration, checksums, input sizes, churn footprints, and RSS measurements are preserved in JSON. Do not infer cloud prices or universal winners from this run.",
 	"",
 );

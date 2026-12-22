@@ -5,14 +5,14 @@
   "inputBytes": 1361173,
   "expectedHash": "e9c40dd35497c7d98d04cf2211ea18bf190cdf9f9b9ffcb2f0ec444aa96099f5",
   "timings": {
-    "insertMs": 18.346958,
-    "maintenanceMs": 0.008167000000000257,
-    "readAllMs": 2.7961250000000035,
-    "warmReadAllMs": 1.0378330000000062,
-    "projectionMs": 1.1112919999999988,
-    "point20Ms": 0.22520799999999497,
-    "update5Ms": 16.313665999999998,
-    "delete5Ms": 18.919332999999995
+    "insertMs": 18.267791000000003,
+    "maintenanceMs": 0.007875000000005627,
+    "readAllMs": 2.6102090000000047,
+    "warmReadAllMs": 1.0322919999999982,
+    "projectionMs": 1.0549170000000032,
+    "point20Ms": 0.2174579999999935,
+    "update5Ms": 17.680291999999994,
+    "delete5Ms": 18.99366599999999
   },
   "empty": {
     "logical": 40968,
