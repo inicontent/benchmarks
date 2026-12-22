@@ -1,6 +1,6 @@
 # Methodology and limitations
 
-This document describes the eight-engine suite in this repository. The current results combine fresh iniBase measurements with the archived competitor samples. Each report records both run environments. The [separate three-engine qualification](https://github.com/inicontent/inibase/blob/315a74652999fac8af085606cdda62ca989bcb61/benchmark/results/automatic-deltas-20261101/REPORT.md) uses a different workload and reports per-operation latency.
+This document describes the eight-engine suite in this repository. The current results rerun all twelve configurations using published iniBase 3.9.4. Each report records the environment of its run. The [separate three-engine qualification](https://github.com/inicontent/inibase/blob/315a74652999fac8af085606cdda62ca989bcb61/benchmark/results/automatic-deltas-20261101/REPORT.md) uses a different workload and reports per-operation latency.
 
 ## Disclosure
 
@@ -71,3 +71,7 @@ The update test is five individual committed changes, not a sustained-write or c
 The runner pins the published npm package. Plain and gzip tables use the release defaults, including automatic incremental writes for eligible updates and deletes. The two legacy-log variants explicitly request format-2 compatibility through `log: true`, using the same setting as in the archived run. The adapter closes iniBase between phases to release resources and drain any background work.
 
 Only the four iniBase configurations were rerun. The refresh checks that the workload settings and fixture hashes match before it combines the new samples with the original competitor rows. The output retains both environments, including their separate run IDs, OS and dependency metadata. Compare the timings as observations from separate sessions. Use a fresh all-engine run to compare timings collected in the same session.
+
+## Version transition to 3.9.4
+
+The current suite pins published iniBase 3.9.4, without runtime modifications. All twelve configurations, including every comparator, are measured again on the same host. Workloads, batch size, requested durability, caching settings, and correctness checks follow the methodology above. The 1,000/10,000-record matrix and the 100,000-record CMS matrix are separate sequential runs. The previous [3.9.0 combined report](https://github.com/inicontent/benchmarks/tree/e4e5cfcbee2f8d77b79dd7209bf6d795472292de) and its archived-comparator metadata remain available in repository history.

@@ -1,6 +1,6 @@
 # iniContent database benchmarks
 
-Storage and operation timings for eight database engines across three synthetic datasets. The current comparison includes **84 fresh iniBase trials** and **168 archived competitor trials**. All 252 trials passed data verification. Fixture hashes, batch size, and the requested durability settings match across runs. Timings reflect separate sessions on Apple M5.
+Storage and operation timings for eight database engines across three synthetic datasets, using published **iniBase 3.9.4**. All twelve configurations are rerun on the same Apple M5 host, with full durability and independent data verification. The 1,000/10,000-record matrix and the 100,000-record CMS matrix were collected sequentially. All **252 trials passed verification**.
 
 [1,000- and 10,000-record results](results/latest/REPORT.md) · [100,000-record CMS results](results/large-cms/REPORT.md) · [Methodology](METHODOLOGY.md)
 
@@ -12,18 +12,18 @@ Medians of three trials per configuration. Times are totals in milliseconds. Dis
 
 | Configuration | Insert 100k | Full read 100k | Projection 100k | 20 key lookups | 5 updates | 5 deletes | Allocated MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| iniBase (plain) | 7,367.820 | 170.323 | 45.410 | 1,037.976 | 165.863 | 513.046 | 127.613 |
-| iniBase (gzip) | 4,503.366 | 217.662 | 48.283 | 1,336.412 | 167.834 | 517.592 | 1.637 |
-| iniBase (plain + legacy log) | 7,582.857 | 177.151 | 47.461 | 1,047.754 | 157.029 | 1,357.661 | 127.617 |
-| iniBase (gzip + legacy log) | 4,205.401 | 231.226 | 49.687 | 1,343.959 | 157.861 | 2,025.790 | 1.641 |
-| SQLite | 358.504 | 113.873 | 47.684 | 0.441 | 0.731 | 0.302 | 130.539 |
-| DuckDB | 1,051.170 | 171.503 | 23.602 | 3.905 | 2.368 | 0.898 | 47.512 |
-| PGlite | 1,084.946 | 421.289 | 168.332 | 4.459 | 1.658 | 0.678 | 327.637 |
-| LevelDB | 316.729 | 231.328 | 226.973 | 0.603 | 0.793 | 0.452 | 15.387 |
-| LMDB | 522.254 | 167.659 | 113.197 | 0.395 | 19.052 | 19.994 | 149.355 |
-| LMDB LZ4 | 1,552.237 | 170.728 | 135.092 | 0.353 | 20.034 | 19.979 | 19.449 |
-| PostgreSQL | 580.652 | 105.262 | 26.082 | 2.426 | 0.995 | 0.486 | 315.668 |
-| MongoDB | 636.233 | 408.611 | 113.722 | 7.214 | 18.148 | 20.182 | 22.523 |
+| iniBase (plain) | 5,746.598 | 259.278 | 88.103 | 752.613 | 87.481 | 528.136 | 127.613 |
+| iniBase (gzip) | 2,544.124 | 290.571 | 87.413 | 1,063.811 | 92.425 | 567.113 | 1.637 |
+| iniBase (plain + legacy log) | 5,704.143 | 254.320 | 88.734 | 765.212 | 76.353 | 2,142.585 | 127.617 |
+| iniBase (gzip + legacy log) | 2,501.030 | 296.931 | 88.967 | 1,069.275 | 78.898 | 3,495.064 | 1.641 |
+| SQLite | 312.033 | 97.915 | 39.175 | 0.391 | 0.624 | 0.303 | 130.539 |
+| DuckDB | 921.172 | 145.494 | 18.633 | 3.594 | 1.182 | 0.787 | 48.762 |
+| PGlite | 900.565 | 342.195 | 139.617 | 3.498 | 1.423 | 0.607 | 314.488 |
+| LevelDB | 285.936 | 196.201 | 181.225 | 0.542 | 0.501 | 0.316 | 15.387 |
+| LMDB | 412.288 | 133.354 | 91.488 | 0.308 | 18.943 | 19.896 | 149.355 |
+| LMDB LZ4 | 1,334.176 | 150.665 | 121.503 | 0.329 | 19.325 | 19.936 | 19.152 |
+| PostgreSQL | 505.204 | 87.677 | 17.226 | 2.258 | 1.044 | 0.470 | 315.668 |
+| MongoDB | 621.879 | 331.279 | 88.004 | 4.705 | 19.451 | 20.258 | 22.359 |
 
 Plain and gzip iniBase tables use the release defaults, including automatic incremental writes for eligible mutations. The legacy-log rows use the format-2 compatibility path. Each update and delete commits separately. The totals include any maintenance triggered during those operations.
 
@@ -39,31 +39,17 @@ The full matrix covers 1,000 and 10,000 records. The CMS fixture contains repeti
 
 [Raw matrix samples](results/latest/results.json) · [Matrix run environments](results/latest/environment.json) · [Matrix CSV](results/latest/summary.csv)
 
-## Reproduce the iniBase trials
+## Reproduce the benchmarks
 
 Requires Node 22.13 or newer, npm, and the Unix tools used by iniBase. The package lock pins the published package. The runs use fresh directories, full durability, disabled iniBase query caching, and batches of up to 1,000 records. Each trial verifies the full dataset, projection, lookups, updates, and remaining records after deletion.
 
 ```sh
 npm ci
 npm test
-engines=inibase,inibase-gzip,inibase-log,inibase-gzip-log
-npm run bench -- --engines="$engines" --output=.work/refresh-matrix
-npm run bench -- --engines="$engines" --rows=100000 --profiles=cms --output=.work/refresh-cms
-npm run verify -- .work/refresh-matrix
-npm run verify -- .work/refresh-cms
-```
-
-To reproduce the combined reports, take the comparator samples from the pinned archive and merge them with the fresh iniBase trials.
-
-```sh
-archive=11123a511e1c5dc2dce0b80f113ab1f65c02093d
-git worktree add --detach .work/comparator-archive "$archive"
-node src/refresh-inibase.mjs .work/combined-matrix .work/refresh-matrix .work/comparator-archive/results/latest "$archive"
-node src/refresh-inibase.mjs .work/combined-cms .work/refresh-cms .work/comparator-archive/results/large-cms "$archive"
-npm run verify -- .work/combined-matrix
-npm run verify -- .work/combined-cms
-npm run report -- .work/combined-matrix
-npm run report -- .work/combined-cms
+npm run bench -- --output=.work/fresh-matrix
+npm run bench -- --rows=100000 --profiles=cms --output=.work/fresh-cms
+npm run verify -- .work/fresh-matrix
+npm run verify -- .work/fresh-cms
 ```
 
 Recreate the figures with Python 3.9 or newer and the pinned dependencies.
@@ -71,11 +57,11 @@ Recreate the figures with Python 3.9 or newer and the pinned dependencies.
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-figures.txt
-.venv/bin/python src/figures.py .work/combined-matrix
-.venv/bin/python src/figures.py .work/combined-cms
+.venv/bin/python src/figures.py .work/fresh-matrix
+.venv/bin/python src/figures.py .work/fresh-cms
 ```
 
-The [archived comparison](https://github.com/inicontent/benchmarks/blob/11123a511e1c5dc2dce0b80f113ab1f65c02093d/README.md) includes the original competitor results and setup. To collect all engines in one session, omit `--engines` and select a fresh output directory.
+The [previous 3.9.0 comparison](https://github.com/inicontent/benchmarks/tree/e4e5cfcbee2f8d77b79dd7209bf6d795472292de) preserves the refresh with archived competitor samples, including its raw results and methodology.
 
 ## Three-engine qualification
 

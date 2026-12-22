@@ -5,28 +5,28 @@
   "inputBytes": 1361173,
   "expectedHash": "e9c40dd35497c7d98d04cf2211ea18bf190cdf9f9b9ffcb2f0ec444aa96099f5",
   "timings": {
-    "insertMs": 6.669375000000002,
-    "maintenanceMs": 3.667416000000003,
-    "readAllMs": 1.9586669999999913,
-    "warmReadAllMs": 0.916417000000024,
-    "projectionMs": 0.4425420000000031,
-    "point20Ms": 2.2352500000000646,
-    "update5Ms": 0.7702500000000327,
-    "delete5Ms": 0.5012499999999136
+    "insertMs": 6.368709000000024,
+    "maintenanceMs": 3.5489579999999705,
+    "readAllMs": 1.7937919999999394,
+    "warmReadAllMs": 0.8300829999999451,
+    "projectionMs": 0.38945799999999053,
+    "point20Ms": 2.1742909999999256,
+    "update5Ms": 0.8978749999999991,
+    "delete5Ms": 0.5315839999999525
   },
   "serverVersion": "PostgreSQL 18.4 on x86_64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.3.2), 64-bit",
   "empty": {
-    "logical": 41091049,
+    "logical": 41091077,
     "allocated": 41144320,
     "files": 977
   },
   "afterInsert": {
-    "logical": 42388992,
+    "logical": 42389034,
     "allocated": 42442752,
     "files": 978
   },
   "stored": {
-    "logical": 42533307,
+    "logical": 42533335,
     "allocated": 42586112,
     "files": 979
   },
@@ -35,10 +35,10 @@
     "allocated": 1441792
   },
   "afterChurn": {
-    "logical": 42542431,
+    "logical": 42542459,
     "allocated": 42594304,
     "files": 979
   },
   "verified": true,
-  "maxRssBytes": 89899008
+  "maxRssBytes": 90030080
 }
