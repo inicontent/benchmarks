@@ -5,14 +5,14 @@
   "inputBytes": 920573,
   "expectedHash": "7a3f9005518d027e0882b4b5826049dd14357bb9cef0a3bd81db1be021c17e83",
   "timings": {
-    "insertMs": 41.212624999999996,
-    "maintenanceMs": 0.027333999999996195,
-    "readAllMs": 9.890665999999996,
-    "warmReadAllMs": 8.207791,
-    "projectionMs": 6.731707999999998,
-    "point20Ms": 0.23970899999999062,
-    "update5Ms": 18.501125000000002,
-    "delete5Ms": 18.986708000000007
+    "insertMs": 50.169292,
+    "maintenanceMs": 0.021958000000012134,
+    "readAllMs": 9.474209000000002,
+    "warmReadAllMs": 7.1732920000000036,
+    "projectionMs": 7.227165999999997,
+    "point20Ms": 0.24387500000000273,
+    "update5Ms": 19.86520800000001,
+    "delete5Ms": 19.960250000000002
   },
   "empty": {
     "logical": 40968,
@@ -39,5 +39,5 @@
     "files": 2
   },
   "verified": true,
-  "maxRssBytes": 109756416
+  "maxRssBytes": 109903872
 }

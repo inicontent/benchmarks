@@ -14,9 +14,9 @@ const [fresh, archive] = await Promise.all(
 );
 const isIniBase = (engine) =>
 	engine === "inibase" || engine.startsWith("inibase-");
-const iniBaseEngines = archive.metadata.engines.filter(isIniBase);
+const iniBaseEngines = ["inibase", "inibase-gzip"];
 assert.deepEqual(fresh.metadata.engines, iniBaseEngines);
-assert.ok(iniBaseEngines.length > 0);
+assert.ok(iniBaseEngines.every((engine) => archive.metadata.engines.includes(engine)));
 assert.equal(fresh.failures.length, 0, "Fresh iniBase trials must pass");
 for (const key of [
 	"sizes", "profiles", "repeats", "batchSize", "seed", "iniBaseDurability", "concurrency",
@@ -31,7 +31,7 @@ const trialKey = ({ engine, profile, rows, repeat }) =>
 	`${engine}-${profile}-${rows}-${repeat}`;
 assert.deepEqual(
 	fresh.results.map(trialKey).sort(),
-	archive.results.filter(({ engine }) => isIniBase(engine)).map(trialKey).sort(),
+	archive.results.filter(({ engine }) => iniBaseEngines.includes(engine)).map(trialKey).sort(),
 	"Fresh iniBase trials must cover the archived matrix",
 );
 const fixtureHashes = new Map();
@@ -50,7 +50,10 @@ for (const row of fresh.results) {
 const comparators = archive.results.filter(({ engine }) => !isIniBase(engine));
 const metadata = {
 	...fresh.metadata,
-	engines: archive.metadata.engines,
+	engines: [
+		...iniBaseEngines,
+		...archive.metadata.engines.filter((engine) => !isIniBase(engine)),
+	],
 	archivedComparators: {
 		commit: archiveCommit,
 		metadata: archive.metadata,

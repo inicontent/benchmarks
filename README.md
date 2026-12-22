@@ -1,6 +1,6 @@
 # iniContent database benchmarks
 
-Storage and operation timings for eight database engines across three synthetic datasets, using published **iniBase 3.9.4**. All twelve configurations are rerun on the same Apple M5 host, with full durability and independent data verification. The 1,000/10,000-record matrix and the 100,000-record CMS matrix were collected sequentially. All **252 trials passed verification**.
+Storage and operation timings for eight database engines across three synthetic datasets, using published **iniBase 3.9.4**. All ten configurations are rerun on the same Apple M5 host, with full durability and independent data verification. The 1,000/10,000-record matrix and the 100,000-record CMS matrix were collected sequentially. All **210 trials passed verification**.
 
 [1,000- and 10,000-record results](results/latest/REPORT.md) · [100,000-record CMS results](results/large-cms/REPORT.md) · [Methodology](METHODOLOGY.md)
 
@@ -12,20 +12,18 @@ Medians of three trials per configuration. Times are totals in milliseconds. Dis
 
 | Configuration | Insert 100k | Full read 100k | Projection 100k | 20 key lookups | 5 updates | 5 deletes | Allocated MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| iniBase (plain) | 5,746.598 | 259.278 | 88.103 | 752.613 | 87.481 | 528.136 | 127.613 |
-| iniBase (gzip) | 2,544.124 | 290.571 | 87.413 | 1,063.811 | 92.425 | 567.113 | 1.637 |
-| iniBase (plain + legacy log) | 5,704.143 | 254.320 | 88.734 | 765.212 | 76.353 | 2,142.585 | 127.617 |
-| iniBase (gzip + legacy log) | 2,501.030 | 296.931 | 88.967 | 1,069.275 | 78.898 | 3,495.064 | 1.641 |
-| SQLite | 312.033 | 97.915 | 39.175 | 0.391 | 0.624 | 0.303 | 130.539 |
-| DuckDB | 921.172 | 145.494 | 18.633 | 3.594 | 1.182 | 0.787 | 48.762 |
-| PGlite | 900.565 | 342.195 | 139.617 | 3.498 | 1.423 | 0.607 | 314.488 |
-| LevelDB | 285.936 | 196.201 | 181.225 | 0.542 | 0.501 | 0.316 | 15.387 |
-| LMDB | 412.288 | 133.354 | 91.488 | 0.308 | 18.943 | 19.896 | 149.355 |
-| LMDB LZ4 | 1,334.176 | 150.665 | 121.503 | 0.329 | 19.325 | 19.936 | 19.152 |
-| PostgreSQL | 505.204 | 87.677 | 17.226 | 2.258 | 1.044 | 0.470 | 315.668 |
-| MongoDB | 621.879 | 331.279 | 88.004 | 4.705 | 19.451 | 20.258 | 22.359 |
+| iniBase (plain) | 5,737.825 | 256.242 | 88.310 | 750.050 | 85.552 | 535.880 | 127.613 |
+| iniBase (gzip) | 2,799.709 | 303.076 | 97.344 | 1,397.637 | 97.793 | 567.630 | 1.637 |
+| SQLite | 345.781 | 111.858 | 42.422 | 0.421 | 0.649 | 0.288 | 130.539 |
+| DuckDB | 944.380 | 161.233 | 21.086 | 3.952 | 1.767 | 0.727 | 48.762 |
+| PGlite | 952.609 | 351.381 | 146.824 | 4.219 | 1.363 | 0.771 | 314.488 |
+| LevelDB | 293.439 | 217.865 | 193.421 | 0.641 | 0.509 | 0.230 | 15.387 |
+| LMDB | 392.034 | 151.773 | 98.872 | 0.323 | 18.976 | 16.868 | 149.355 |
+| LMDB LZ4 | 1,413.725 | 156.735 | 120.835 | 0.331 | 21.041 | 18.826 | 19.199 |
+| PostgreSQL | 516.746 | 96.744 | 20.928 | 2.181 | 1.055 | 0.462 | 315.668 |
+| MongoDB | 617.502 | 337.614 | 96.413 | 6.872 | 18.638 | 19.274 | 22.562 |
 
-Plain and gzip iniBase tables use the release defaults, including automatic incremental writes for eligible mutations. The legacy-log rows use the format-2 compatibility path. Each update and delete commits separately. The totals include any maintenance triggered during those operations.
+Plain and gzip iniBase tables use the release defaults, including automatic incremental writes for eligible mutations. Each update and delete commits separately. The totals include any maintenance triggered during those operations.
 
 iniBase filters on the application `seq` field, while the other engines use their native primary keys. Read timings are affected by the filesystem cache. Native server footprints include dedicated cluster overhead.
 
@@ -60,8 +58,6 @@ python3 -m venv .venv
 .venv/bin/python src/figures.py .work/fresh-matrix
 .venv/bin/python src/figures.py .work/fresh-cms
 ```
-
-The [previous 3.9.0 comparison](https://github.com/inicontent/benchmarks/tree/e4e5cfcbee2f8d77b79dd7209bf6d795472292de) preserves the refresh with archived competitor samples, including its raw results and methodology.
 
 ## Three-engine qualification
 
